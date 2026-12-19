@@ -1,0 +1,13 @@
+{
+  "version": "1",
+  "name": "shell-safe",
+  "default": "deny",
+  "rules": [
+    {"id":"deny-rm-rf","tool":"shell","action":"deny","when":{"args.command":{"contains":"rm -rf"}},"reason":"Destructive delete denied"},
+    {"id":"deny-curl-pipe","tool":"shell","action":"deny","when":{"args.command":{"contains":"curl | bash"}},"reason":"Remote code execution pattern denied"},
+    {"id":"deny-wget-pipe","tool":"shell","action":"deny","when":{"args.command":{"contains":"wget | sh"}},"reason":"Remote code execution pattern denied"},
+    {"id":"deny-ssh","tool":"shell","action":"deny","when":{"args.command":{"starts_with":"ssh"}},"reason":"SSH denied by default"},
+    {"id":"approve-shell","tool":"shell","action":"require_approval","reason":"Shell commands require approval"},
+    {"id":"approve-exec","tool":"exec*","action":"require_approval","reason":"Exec tools require approval"}
+  ]
+}

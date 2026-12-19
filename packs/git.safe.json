@@ -1,0 +1,13 @@
+{
+  "version": "1",
+  "name": "git-safe",
+  "default": "deny",
+  "rules": [
+    {"id":"allow-git-status","tool":"git_status","action":"allow","reason":"Status is read-only"},
+    {"id":"allow-git-diff","tool":"git_diff","action":"allow","reason":"Diff is read-only"},
+    {"id":"allow-git-log","tool":"git_log","action":"allow","reason":"Log is read-only"},
+    {"id":"approve-git-commit","tool":"git_commit","action":"require_approval","reason":"Commits require approval"},
+    {"id":"approve-git-push","tool":"git_push","action":"require_approval","reason":"Push requires approval"},
+    {"id":"deny-force-push","tool":"git_push","action":"deny","when":{"args.force":{"equals":true}},"reason":"Force push denied"}
+  ]
+}

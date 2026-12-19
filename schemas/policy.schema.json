@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CAIN-42 MCPGate Policy v1",
+  "type": "object",
+  "required": ["default", "rules"],
+  "properties": {
+    "version": {"type": "string"},
+    "name": {"type": "string"},
+    "default": {"enum": ["allow", "deny", "require_approval"]},
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "tool", "action"],
+        "properties": {
+          "id": {"type": "string"},
+          "tool": {"type": "string"},
+          "action": {"enum": ["allow", "deny", "require_approval"]},
+          "reason": {"type": "string"},
+          "when": {"type": "object"}
+        }
+      }
+    }
+  }
+}

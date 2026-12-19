@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "name": "http-safe",
+  "default": "deny",
+  "rules": [
+    {"id":"deny-localhost-metadata","tool":"http_request","action":"deny","when":{"args.url":{"contains":"169.254.169.254"}},"reason":"Cloud metadata endpoint denied"},
+    {"id":"deny-localhost","tool":"http_request","action":"deny","when":{"args.url":{"contains":"localhost"}},"reason":"Localhost denied by default"},
+    {"id":"approve-get","tool":"http_request","action":"require_approval","when":{"args.method":{"equals":"GET"}},"reason":"Outbound GET requires approval"},
+    {"id":"approve-post","tool":"http_request","action":"require_approval","when":{"args.method":{"equals":"POST"}},"reason":"Outbound POST requires approval"},
+    {"id":"deny-other","tool":"http_request","action":"deny","reason":"HTTP requests denied by default"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "name": "payments-safe",
+  "default": "deny",
+  "rules": [
+    {"id":"deny-refund-large","tool":"*refund*","action":"require_approval","reason":"Refunds require human approval"},
+    {"id":"deny-transfer","tool":"*transfer*","action":"require_approval","reason":"Transfers require human approval"},
+    {"id":"deny-charge","tool":"*charge*","action":"require_approval","reason":"Charges require human approval"},
+    {"id":"allow-read-balance","tool":"*balance*","action":"allow","reason":"Balance reads allowed"},
+    {"id":"allow-read-invoice","tool":"*invoice*","action":"allow","when":{"args.action":{"equals":"read"}},"reason":"Invoice reads allowed"}
+  ]
+}

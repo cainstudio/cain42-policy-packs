@@ -1,0 +1,13 @@
+{
+  "version": "1",
+  "name": "filesystem-safe",
+  "default": "deny",
+  "rules": [
+    {"id":"allow-read-workspace","tool":"read_file","action":"allow","when":{"args.path":{"starts_with":"/workspace/"}},"reason":"Read files inside workspace only"},
+    {"id":"allow-list-workspace","tool":"list_*","action":"allow","when":{"args.path":{"starts_with":"/workspace/"}},"reason":"List inside workspace only"},
+    {"id":"deny-env","tool":"*","action":"deny","when":{"args.path":{"contains":".env"}},"reason":"Secrets files denied"},
+    {"id":"deny-ssh","tool":"*","action":"deny","when":{"args.path":{"contains":".ssh"}},"reason":"SSH keys denied"},
+    {"id":"approve-write","tool":"write_file","action":"require_approval","when":{"args.path":{"starts_with":"/workspace/"}},"reason":"Writes require approval"},
+    {"id":"deny-delete","tool":"delete_file","action":"deny","reason":"Deletes denied by default"}
+  ]
+}
